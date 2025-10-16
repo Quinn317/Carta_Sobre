@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta Secreta</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="img/bolsa-de-cafe.png">
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to top, #ffd6e0, #fff0f5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+    position: relative;
+    text-align: center;
+  }
+  h2 {
+    font-size: 1.6em;
+    color: #ff4f81;
+    text-shadow: 0 0 8px #fff;
+    margin-bottom: 15px;
+    animation: bounce 1.5s infinite alternate;
+  }
+  @keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+  }
+  .envelope {
+    width: 480px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    z-index: 10;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+    margin-top: 10px;
+  }
+  .envelope:hover {
+    transform: scale(1.08);
+  }
+  /* ⬇️ Texto de instrucción y flecha */
+  #arrow-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .arrow-text {
+    color: #ff4f81;
+    font-weight: 600;
+    font-size: 1.1em;
+    margin-top: 15px;
+    animation: fadeIn 2s ease-in-out infinite alternate;
+  }
+  .arrow {
+    font-size: 2.5em;
+    color: #ff4f81;
+    animation: arrowMove 1.2s infinite alternate;
+    margin-top: 5px;
+  }
+  @keyframes arrowMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(10px); }
+  }
+  @keyframes fadeIn {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+  /* 📄 Carta */
+  .letter {
+    display: none;
+    background-color: #fff;
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    width: 520px;
+    max-width: 90%;
+    padding: 40px;
+    border-radius: 4px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.25);
+    text-align: left;
+    animation: slideUp 1s ease;
+    position: relative;
+    z-index: 2;
+    font-family: 'Dancing Script', cursive;
+    line-height: 1.6;
+    font-size: 1.3em;
+    margin: auto;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.9;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120vh) scale(0.5); opacity: 0; }
+  }
+  .signature {
+    text-align: right;
+    margin-top: 30px;
+    font-style: italic;
+  }
+  .date {
+    text-align: right;
+    color: #999;
+    font-size: 0.65em;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+<h2 id="instruction">Una carta con todo mi amor para ti</h2>
+<div id="arrow-container">
+  <div class="arrow-text">Presiona para abrir</div>
+  <div class="arrow">⬇️</div>
+</div>
+<img src="https://goo.su/KLXC" 
+     alt="Sobre de carta" 
+     class="envelope" 
+     id="envelope"
+     onclick="openEnvelope()">
+<div class="letter" id="letter">
+  <div class="date">Ica - Lima 18 de Febrero 2025</div>
+  <p>
+    Mi amada Yamilet 
+    <br><br>
+    A veces las palabras no alcanzan para describir lo que siento por ti y por todo lo que significas para mi.    
+    Cada momento contigo se vuelve un recuerdo precioso que guardo con ternura.  
+    Tu forma de ser, tu paciencia y tu cariño hacen que cada día tenga sentido.  
+    Me encanta cómo haces que lo simple sea especial, cómo logras  
+    que mi mundo se sienta más bonito solo con un mensaje tuyo.  
+    Te quiero más de lo que las palabras pueden decir.
+    Quiero que sepas que no solo me gustas cuando todo va bien, sino también cuando la vida se complica. Te amo por lo que eres, por tu forma de ver el mundo y por todo lo que compartimos.
+Estar contigo me ha enseñado que el amor verdadero no solo vive en los días felices, sino también en los difíciles, porque contigo todo, incluso lo imperfecto, se siente más bonito.
+Te amo por lo que eres, por lo que hemos vivido y por todo lo que aún nos espera. Porque contigo, incluso lo imperfecto se vuelve hermoso, y cada momento, por pequeño que sea, se siente especial.
+<br>
+    Gracias por ser tú, por existir, por quedarte.  
+  </p>
+  <div class="signature">
+    Con todo mi amor,  
+    <br>
+    <strong>Josue</strong>
+  </div>
+</div>
+<script>
+function openEnvelope() {
+  const envelope = document.getElementById('envelope');
+  const letter = document.getElementById('letter');
+  const arrowContainer = document.getElementById('arrow-container');
+  const text = document.getElementById('instruction');
+  envelope.style.transform = "scale(0.😎";
+  envelope.style.opacity = "0";
+  text.style.display = "none";
+  arrowContainer.style.display = "none";
+  setTimeout(() => {
+    envelope.style.display = "none";
+    letter.style.display = "block";
+    startInfiniteHearts();
+  }, 600);
+}
+function startInfiniteHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.textContent = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 26) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }, 200);
+}
+</script>
+</body>
+</html>
